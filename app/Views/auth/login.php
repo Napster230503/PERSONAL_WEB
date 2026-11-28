@@ -14,17 +14,18 @@
         <h3 class="text-center mb-4">Admin Login</h3>
         
         <?php if(session()->getFlashdata('error')): ?>
-            <div class="alert alert-danger"><?= session()->getFlashdata('error') ?></div>
+            <div class="alert alert-danger"><?= esc((string) session()->getFlashdata('error')) ?></div>
         <?php endif; ?>
 
         <form action="<?= base_url('auth/login_process') ?>" method="post">
+            <?= csrf_field() ?>
             <div class="mb-3">
                 <label>Username</label>
-                <input type="text" name="username" class="form-control" required>
+                <input type="text" name="username" class="form-control" autocomplete="username" required>
             </div>
             <div class="mb-3">
                 <label>Password</label>
-                <input type="password" name="password" class="form-control" required>
+                <input type="password" name="password" class="form-control" autocomplete="current-password" required>
             </div>
             <button type="submit" class="btn btn-primary w-100">Sign In</button>
         </form>

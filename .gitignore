@@ -1,7 +1,17 @@
 # Jangan push file konfigurasi rahasia
 .env
+.env.*
+*.key
+*.pem
+*.p12
+*.pfx
 /vendor/
-/writable/
+/writable/**
+!/writable/.htaccess
+!/writable/index.html
+!/writable/*/
+!/writable/*/index.html
+*.log
 
 # Jangan push file sampah sistem
 Thumbs.db

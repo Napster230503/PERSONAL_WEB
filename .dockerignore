@@ -1,0 +1,15 @@
+.git
+.env
+.env.*
+**/.env
+**/.env.*
+**/*.key
+**/*.pem
+**/*.p12
+**/*.pfx
+**/*.log
+vendor
+writable/**
+!writable/.htaccess
+!writable/index.html
+!writable/*/index.html

@@ -242,6 +242,14 @@
                 <span class="d-none d-md-inline fw-bold me-2" style="color: #555;">Fahmi Alamsyah N.</span>
               </div>
             </li>
+            <?php if (session()->get('isLoggedIn') === true) : ?>
+              <li class="nav-item">
+                <form action="<?= base_url('logout') ?>" method="post">
+                  <?= csrf_field() ?>
+                  <button type="submit" class="btn btn-outline-secondary btn-sm mt-1">Keluar</button>
+                </form>
+              </li>
+            <?php endif ?>
           </ul>
         </div>
       </nav>

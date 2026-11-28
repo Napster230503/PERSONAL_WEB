@@ -14,8 +14,34 @@
 
 <div class="container-fluid">
     <div class="custom-timeline">
-        
-        <div class="timeline-container left">
+        <?php foreach ($experiences as $index => $experience) : ?>
+            <?php
+            $period = implode(' – ', array_filter([
+                trim((string) $experience['tgl_mulai']),
+                trim((string) $experience['tgl_akhir']),
+            ], static fn (string $date): bool => $date !== ''));
+            ?>
+            <div class="timeline-container <?= $index % 2 === 0 ? 'left' : 'right' ?>">
+                <?php if ($period !== '') : ?>
+                    <span class="time-label-top"><?= esc($period) ?></span>
+                <?php endif ?>
+                <div class="timeline-body-content shadow-sm">
+                    <h3 class="timeline-header-text text-dark"><?= esc(trim((string) $experience['nama_instansi']) ?: 'Pengalaman kerja') ?></h3>
+                    <?php if (trim((string) $experience['jabatan']) !== '') : ?>
+                        <p class="timeline-desc-text fw-semibold"><?= esc((string) $experience['jabatan']) ?></p>
+                    <?php endif ?>
+                    <?php if (trim((string) $experience['deskripsi']) !== '') : ?>
+                        <p class="timeline-desc-text mb-0"><?= nl2br(esc((string) $experience['deskripsi']), false) ?></p>
+                    <?php endif ?>
+                </div>
+            </div>
+        <?php endforeach ?>
+
+        <?php
+        $legacyLeft = count($experiences) % 2 === 0 ? 'left' : 'right';
+        $legacyRight = $legacyLeft === 'left' ? 'right' : 'left';
+        ?>
+        <div class="timeline-container <?= $legacyLeft ?>">
             <span class="time-label-top">Mar 2025 - Present</span>
             <div class="timeline-body-content shadow-sm">
                 <h3 class="timeline-header-text text-dark">PT CBA Chemical Industry</h3>
@@ -38,7 +64,7 @@
             </div>
         </div>
 
-        <div class="timeline-container right">
+        <div class="timeline-container <?= $legacyRight ?>">
         <span class="time-label-top">Feb 2024 - Dec 2024</span>
             <div class="timeline-body-content shadow-sm">
                 <h3 class="timeline-header-text text-dark">PT Kirana Megatara</h3>
@@ -58,7 +84,7 @@
             </div>
         </div>
 
-        <div class="timeline-container left">
+        <div class="timeline-container <?= $legacyLeft ?>">
             <span class="time-label-top">May 2023 - Jul 2023</span>
             <div class="timeline-body-content shadow-sm">
                 <h3 class="timeline-header-text text-dark">PT Baron Multi Niaga</h3>
@@ -74,7 +100,7 @@
             </div>
         </div>
 
-        <div class="timeline-container right">
+        <div class="timeline-container <?= $legacyRight ?>">
             <span class="time-label-top">Sep 2021 - Okt 2022</span>
             <div class="timeline-body-content shadow-sm">
                 <h3 class="timeline-header-text text-dark">CEP-CCIT FTUI</h3>
