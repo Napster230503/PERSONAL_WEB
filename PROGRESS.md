@@ -1,5 +1,11 @@
 # Progres PERSONAL_WEB
 
+## Submenu Admin di sidebar · 10 Desember 2026
+
+Sidebar memakai elemen `details` dan `summary` untuk menu Admin. Menu ditutup secara default pada halaman publik dan terbuka saat memuat halaman admin yang sesuai. Saat desktop diringkas, submenu disembunyikan melalui CSS sehingga keadaan terbuka atau tertutup dipertahankan saat hover berikutnya. Kondisi sesi yang sama dengan filter autentikasi menentukan visibilitas menu.
+
+Chrome pada 1440 dan 390 px memverifikasi visibilitas untuk pengunjung dan admin, pengalihan akses langsung tanpa sesi, toggle, indikator aktif setelah memuat ulang, preferensi mode ringkas, hover dengan pergeseran konten, Light dan Dark Mode, serta navigasi ke Admin Projects dari panel mobile. Pengujian login memakai SQLite. Lint PHP lulus dan PHPUnit lulus dengan 17 tes dan 65 asersi.
+
 ## Perbaikan layout hover sidebar desktop · 10 Desember 2026
 
 Panel hover sebelumnya melebar di atas kolom grid yang tetap ringkas. Kini `--sidebar-width` menentukan lebar kolom grid untuk mode ringkas, hover, dan terbuka permanen. Sidebar mengikuti lebar kolomnya, sehingga header, konten, dan footer menyesuaikan ruang dalam transisi 220 ms yang sama. JavaScript tetap mengelola hover, fokus, dan preferensi manual. Pada viewport kecil, hamburger membuka overlay.

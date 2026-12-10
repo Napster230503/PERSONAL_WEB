@@ -4,6 +4,7 @@ Riwayat aplikasi menggunakan tanggal commit Git yang tercatat. Entri aktivitas l
 
 ## 2026-12-10
 
+- Mengelompokkan Admin Experience dan Admin Projects dalam menu Admin yang dapat dibuka dan ditutup oleh pengguna yang sudah masuk.
 - Mengubah hover sidebar desktop agar kolom sidebar dan konten menyesuaikan lebar bersama. Sidebar pada layar kecil tetap menggunakan overlay.
 - Menambahkan sidebar ringkas yang melebar sementara saat di-hover atau mendapat fokus keyboard, dengan animasi 220 ms di atas konten. Hamburger tetap mengatur mode manual.
 - Menambahkan tiga Featured Projects, subproyek Kiranaku, daftar repositori publik GitHub dengan cache dan filter, serta Admin Projects untuk publikasi, unggahan thumbnail, dan sinkronisasi.

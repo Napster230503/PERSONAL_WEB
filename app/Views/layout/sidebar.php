@@ -10,7 +10,19 @@ $navigation = [
     ['Contact', 'envelope', base_url('contact'), url_is('contact'), ''],
 ];
 $isAdmin = session()->get('isLoggedIn') === true;
-$adminPath = $isAdmin ? 'admin/experience' : 'login';
+$adminNavigation = [
+    ['Admin Experience', 'briefcase', 'admin/experience'],
+    ['Admin Projects', 'folder2-open', 'admin/projects'],
+];
+$activeAdminPath = null;
+if ($isAdmin) {
+    foreach ($adminNavigation as [, , $path]) {
+        if (url_is($path) || url_is($path . '/*')) {
+            $activeAdminPath = $path;
+            break;
+        }
+    }
+}
 ?>
 <aside class="app-sidebar portfolio-sidebar" id="portfolio-sidebar" aria-label="Portfolio navigation">
     <div class="sidebar-inner">
@@ -42,25 +54,26 @@ $adminPath = $isAdmin ? 'admin/experience' : 'login';
                 <?php endforeach ?>
             </ul>
 
-            <p class="sidebar-caption sidebar-label">Administrator</p>
-            <ul class="sidebar-links">
-                <li>
-                    <a class="sidebar-link" href="<?= esc(base_url($adminPath), 'attr') ?>"
-                       title="Admin Experience" <?= url_is($adminPath) ? 'aria-current="page"' : '' ?>>
-                        <i class="bi bi-shield-lock" aria-hidden="true"></i>
-                        <span class="sidebar-label">Admin Experience</span>
-                    </a>
-                </li>
-                <?php if ($isAdmin) : ?>
-                    <li>
-                        <a class="sidebar-link" href="<?= esc(base_url('admin/projects'), 'attr') ?>"
-                           title="Admin Projects" <?= url_is('admin/projects*') ? 'aria-current="page"' : '' ?>>
-                            <i class="bi bi-folder2-open" aria-hidden="true"></i>
-                            <span class="sidebar-label">Admin Projects</span>
-                        </a>
-                    </li>
-                <?php endif ?>
-            </ul>
+            <?php if ($isAdmin) : ?>
+                <details class="sidebar-admin" <?= $activeAdminPath !== null ? 'open' : '' ?>>
+                    <summary class="sidebar-link<?= $activeAdminPath !== null ? ' is-active' : '' ?>" title="Admin">
+                        <i class="bi bi-shield-check" aria-hidden="true"></i>
+                        <span class="sidebar-label">Admin</span>
+                        <i class="bi bi-chevron-down sidebar-label sidebar-admin-chevron" aria-hidden="true"></i>
+                    </summary>
+                    <ul class="sidebar-links sidebar-admin-links">
+                        <?php foreach ($adminNavigation as [$label, $icon, $path]) : ?>
+                            <li>
+                                <a class="sidebar-link" href="<?= esc(base_url($path), 'attr') ?>"
+                                   <?= $activeAdminPath === $path ? 'aria-current="page"' : '' ?>>
+                                    <i class="bi bi-<?= esc($icon, 'attr') ?>" aria-hidden="true"></i>
+                                    <span class="sidebar-label"><?= esc($label) ?></span>
+                                </a>
+                            </li>
+                        <?php endforeach ?>
+                    </ul>
+                </details>
+            <?php endif ?>
         </nav>
 
         <div class="sidebar-bottom">

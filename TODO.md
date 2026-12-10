@@ -20,7 +20,7 @@
 
 - [x] Tinjau perbedaan dan sinkronkan checkout lokal dengan `origin/main`. Fast-forward ke `524bdf5` hanya membawa `Dockerfile`. Temuan audit aplikasi tetap berlaku.
 - [x] Perbarui tampilan admin pengalaman, termasuk pencarian, daftar kosong, dan pengosongan formulir dengan tombol reset bawaan.
-- [x] Tampilkan tautan Admin Experience di sidebar publik dan arahkan pengunjung ke login. Panel admin tetap memerlukan sesi aktif.
+- [x] Kelompokkan tautan admin di sidebar dalam menu Admin yang hanya tampil saat sesi administrator aktif. Panel admin tetap dilindungi filter sesi.
 - [x] Tambahkan aksi detail, edit, dan konfirmasi hapus. Lindungi rute tulis dengan autentikasi dan CSRF.
 - [x] Bedakan tambah dan edit melalui rute terpisah. Tolak isian yang tidak valid dan tampilkan hasil operasi serta pesan data tidak ditemukan.
 - [x] Tampilkan kondisi kosong di luar DataTables dan batasi gulir horizontal ke area tabel pada layar kecil.
