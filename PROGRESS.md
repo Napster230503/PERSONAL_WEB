@@ -1,5 +1,16 @@
 # Progres PERSONAL_WEB
 
+## Sidebar Expand on Hover · 10 Desember 2026
+
+Sidebar publik dan admin memakai layout portofolio bersama. Hover bawaan AdminLTE bergantung pada kelas dan struktur menu `PushMenu`, sementara layout ini sudah mengelola grid, preferensi, dan panel mobile sendiri. Transisi 220 ms diterapkan pada panel sidebar. Kolom grid tetap selebar mode ringkas selama hover atau fokus keyboard. Preferensi `sidebar-state` disimpan saat tombol hamburger mengubah mode desktop.
+
+| Pemeriksaan | Hasil |
+|---|---|
+| Chrome desktop 1440 px | Mode permanen dan ringkas, hover dan mouse leave, perpindahan pointer ke area label, indikator menu aktif, Tab, Enter, Escape, dan preferensi lintas halaman lulus. Posisi horizontal konten tetap 72 px sebelum, selama, dan sesudah hover. |
+| Chrome dan tema | Light, Dark, dan System Default lulus. Navigasi dari Work Experience ke Projects serta login dan navigasi Admin Experience ke Admin Projects lulus dengan SQLite dan katalog uji. |
+| Chrome emulasi sentuh | Hamburger dan tombol tutup lulus pada 390 dan 820 px. Pada 1100 px, ketukan ikon menavigasi halaman tanpa membuka hover. Escape, backdrop, dan pemulihan fokus panel mobile juga lulus. |
+| Regresi otomatis | Pemeriksaan sintaks JavaScript lulus. PHPUnit lulus dengan 17 tes dan 65 asersi. |
+
 ## Featured Projects dan integrasi GitHub · 10 Desember 2026
 
 - Halaman Projects menampilkan J.A.R.V.I.S., Kirana Megatara Web Portal dengan tiga subproyek Kiranaku, dan Baron Multi Niaga Company Profile. J.A.R.V.I.S. berstatus **In Development** dan memakai placeholder thumbnail. Bagian **Other GitHub Projects** memuat repositori publik dari akun yang dikonfigurasi, termasuk PERSONAL_WEB, dengan indikator fork dan arsip bila tersedia.

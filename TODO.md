@@ -37,6 +37,7 @@
 ## P2 — Lengkapi CV dan portofolio
 
 - [x] Selesaikan redesign portofolio dan admin dengan tema Light, Dark, dan System Default.
+- [x] Tambahkan hover sementara dan navigasi keyboard pada sidebar ringkas tanpa menggeser konten atau mengubah preferensi manual.
 - [x] Tambahkan halaman `/projects` dari konten publik yang terverifikasi, termasuk dua kontribusi web dari riwayat pengalaman.
 - [ ] Siapkan PDF resume yang boleh dipublikasikan di `public/assets/files/fahmi-alamsyah-resume.pdf`. Beranda menampilkan status *Coming Soon* saat PDF belum tersedia.
 - [x] Tampilkan tiga Featured Projects, tiga subproyek Kiranaku, dan daftar repositori GitHub publik yang dapat dicari dan disaring.

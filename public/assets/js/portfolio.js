@@ -26,21 +26,31 @@ document.addEventListener('click', (event) => {
 });
 
 const mobile = window.matchMedia('(max-width: 991.98px)');
+const penHoverAvailable = window.matchMedia('(any-hover: hover) and (any-pointer: fine)');
 const sidebar = document.getElementById('portfolio-sidebar');
 const sidebarToggle = document.querySelector('[data-sidebar-toggle]');
 const sidebarClose = sidebar.querySelector('[data-sidebar-dismiss]');
 const backdrop = document.querySelector('.sidebar-backdrop');
 const pageRegions = document.querySelectorAll('.portfolio-topbar, .app-main, .portfolio-footer, .skip-link');
+let hoverPointer = null;
+let sidebarHasKeyboardFocus = false;
+
+function syncSidebarPreview() {
+    const open = root.dataset.sidebarOpen === 'true';
+    const collapsed = root.dataset.sidebarCollapsed === 'true';
+    const preview = !mobile.matches && collapsed && (hoverPointer !== null || sidebarHasKeyboardFocus);
+    root.toggleAttribute('data-sidebar-preview', preview);
+    sidebarToggle.setAttribute('aria-expanded', String(mobile.matches ? open : !collapsed || preview));
+}
 
 function syncSidebar() {
     const open = mobile.matches && root.dataset.sidebarOpen === 'true';
-    const expanded = mobile.matches ? open : root.dataset.sidebarCollapsed !== 'true';
-    sidebarToggle.setAttribute('aria-expanded', String(expanded));
     sidebar.inert = mobile.matches && !open;
     backdrop.hidden = !open;
     for (const region of pageRegions) {
         region.inert = open;
     }
+    syncSidebarPreview();
 }
 
 function closeSidebar() {
@@ -55,6 +65,8 @@ syncSidebar();
 mobile.addEventListener('change', () => {
     const focusInSidebar = sidebar.contains(document.activeElement);
     const closeButtonFocused = document.activeElement === sidebarClose;
+    hoverPointer = null;
+    sidebarHasKeyboardFocus = focusInSidebar && document.activeElement.matches(':focus-visible');
     delete root.dataset.sidebarOpen;
     syncSidebar();
     if ((mobile.matches && focusInSidebar) || closeButtonFocused) {
@@ -70,12 +82,45 @@ sidebarToggle.addEventListener('click', () => {
     }
 
     const collapsed = root.dataset.sidebarCollapsed === 'true';
+    hoverPointer = null;
     root.dataset.sidebarCollapsed = String(!collapsed);
     syncSidebar();
     try {
         localStorage.setItem('sidebar-state', collapsed ? 'expanded' : 'collapsed');
     } catch {
         // The sidebar remains usable when storage is unavailable.
+    }
+});
+sidebar.addEventListener('pointerenter', (event) => {
+    const canHover = event.pointerType === 'mouse' || (event.pointerType === 'pen' && penHoverAvailable.matches);
+    if (!mobile.matches && canHover && root.dataset.sidebarCollapsed === 'true' && event.buttons === 0) {
+        hoverPointer = event.pointerId;
+        syncSidebarPreview();
+    }
+});
+function endSidebarHover(event) {
+    if (event.pointerId === hoverPointer) {
+        hoverPointer = null;
+        syncSidebarPreview();
+    }
+}
+
+sidebar.addEventListener('pointerleave', endSidebarHover);
+sidebar.addEventListener('pointercancel', endSidebarHover);
+penHoverAvailable.addEventListener('change', () => {
+    if (!penHoverAvailable.matches) {
+        hoverPointer = null;
+        syncSidebarPreview();
+    }
+});
+sidebar.addEventListener('focusin', (event) => {
+    sidebarHasKeyboardFocus = event.target.matches(':focus-visible');
+    syncSidebarPreview();
+});
+sidebar.addEventListener('focusout', (event) => {
+    if (!sidebar.contains(event.relatedTarget)) {
+        sidebarHasKeyboardFocus = false;
+        syncSidebarPreview();
     }
 });
 sidebarClose.addEventListener('click', closeSidebar);
@@ -90,6 +135,13 @@ document.addEventListener('keydown', (event) => {
         if (theme.open) {
             theme.open = false;
             themeTrigger.focus();
+        } else if (root.hasAttribute('data-sidebar-preview')) {
+            hoverPointer = null;
+            sidebarHasKeyboardFocus = false;
+            syncSidebarPreview();
+            if (sidebar.contains(document.activeElement)) {
+                sidebarToggle.focus();
+            }
         } else {
             closeSidebar();
         }

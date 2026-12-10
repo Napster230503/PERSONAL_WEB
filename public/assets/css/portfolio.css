@@ -90,7 +90,10 @@
     --bs-danger-bg-subtle: color-mix(in srgb, var(--portfolio-error) 12%, var(--portfolio-card));
     --bs-success-border-subtle: color-mix(in srgb, var(--portfolio-success) 31%, var(--portfolio-border));
     --bs-danger-border-subtle: color-mix(in srgb, var(--portfolio-error) 31%, var(--portfolio-border));
-    --sidebar-width: 15rem;
+    --sidebar-expanded-width: 15rem;
+    --sidebar-collapsed-width: 4.5rem;
+    --sidebar-width: var(--sidebar-expanded-width);
+    --sidebar-transition: 220ms ease;
     --topbar-height: 4.125rem;
     --page-gutter: clamp(1rem, 3.2vw, 3rem);
     --surface-radius: 1rem;
@@ -483,30 +486,50 @@ html {
 
 @media (min-width: 992px) {
     :root[data-sidebar-collapsed="true"] {
-        --sidebar-width: 4.5rem;
+        --sidebar-width: var(--sidebar-collapsed-width);
     }
 
-    [data-sidebar-collapsed="true"] .portfolio-sidebar {
-        padding-inline: .625rem;
+    .portfolio-shell {
+        transition: grid-template-columns var(--sidebar-transition);
     }
 
-    [data-sidebar-collapsed="true"] .sidebar-heading,
-    [data-sidebar-collapsed="true"] .sidebar-link {
-        justify-content: center;
-    }
-
-    [data-sidebar-collapsed="true"] .sidebar-label {
-        position: absolute;
-        width: 1px;
-        height: 1px;
+    .portfolio-sidebar {
+        width: var(--sidebar-width);
         padding: 0;
-        overflow: hidden;
-        clip-path: inset(50%);
+        border: 0;
+        background: transparent;
+    }
+
+    .sidebar-inner {
+        width: var(--sidebar-expanded-width);
+        max-width: var(--sidebar-width);
+        overflow-x: hidden;
+        padding-inline: .875rem;
+        border-inline-end: 1px solid rgb(148 163 184 / .14);
+        background: var(--portfolio-sidebar);
+        transition: max-width var(--sidebar-transition), box-shadow var(--sidebar-transition);
+    }
+
+    .sidebar-caption {
         white-space: nowrap;
     }
 
-    [data-sidebar-collapsed="true"] .sidebar-links + .sidebar-caption + .sidebar-links {
-        margin-top: 1rem;
+    .sidebar-label {
+        transition: opacity var(--sidebar-transition);
+    }
+
+    [data-sidebar-collapsed="true"]:not([data-sidebar-preview]) .sidebar-label {
+        opacity: 0;
+    }
+
+    /* Open the pointer area immediately while the panel slides over the fixed grid track. */
+    [data-sidebar-preview] .portfolio-sidebar {
+        width: var(--sidebar-expanded-width);
+    }
+
+    [data-sidebar-preview] .sidebar-inner {
+        max-width: var(--sidebar-expanded-width);
+        box-shadow: .5rem 0 1.25rem rgb(2 6 23 / .2);
     }
 }
 
