@@ -1,6 +1,76 @@
 # Progres PERSONAL_WEB
 
-Pembaruan dokumentasi 28 November 2026. Perbaikan keamanan ada di working tree branch `development` yang dibuat dari `main`. Commit dasar `development`, `main`, dan `origin/main` sama di `524bdf5`.
+## Pemilihan instansi untuk jabatan baru · 10 Desember 2026
+
+Mode **Tambah jabatan** menampilkan satu kolom **Instansi atau perusahaan** berbentuk dropdown. Formulir mengirim referensi perusahaan terpilih dan controller tetap menggunakan data perusahaan dari database. Tautan **Tambah jabatan** juga dapat membuka mode tersebut melalui GET ketika skrip admin tidak termuat.
+
+Lint PHP, pemeriksaan sintaks JavaScript, serta 11 tes PHPUnit dengan 36 asersi lulus. Pengujian Chrome di desktop dan 390 px memverifikasi fokus dropdown, tampilan satu kolom, dan penyimpanan jabatan ke perusahaan terpilih pada SQLite, termasuk saat skrip admin diblokir.
+
+## Linimasa pengalaman per perusahaan · 10 Desember 2026
+
+- Audit TiDB menggunakan SELECT pada metadata dan data periode. Tabel `experience` memiliki primary key `id_experience`, nama perusahaan dan jabatan `varchar(255)`, serta tanggal mulai dan akhir `varchar(50)`. Tanggal akhir dapat bernilai NULL. Data lama berisi nama bulan Inggris dan Indonesia serta penanda `Present`.
+- Linimasa `/experience` menampilkan perusahaan sekali per periode kerja berkelanjutan. Jabatan ditampilkan dari tanggal mulai terbaru, masing-masing dengan periode dan deskripsi. Jabatan aktif diberi indikator **Current Position**. Durasi memakai gabungan kalender dari interval yang tersambung, dengan batas akhir dihitung inklusif dan penghitungan berhenti pada tanggal aplikasi saat ini.
+- Admin menyediakan **Tambah perusahaan**, **Tambah jabatan** dari perusahaan existing, **Edit jabatan**, **Akhiri jabatan**, dan **Hapus jabatan**. Pilihan mengakhiri jabatan lama pada promosi disimpan dalam transaksi yang sama dengan penambahan jabatan baru. Jalur MySQLi memakai kunci per tabel agar pemeriksaan duplikat dan penyimpanan berjalan berurutan. [Dokumentasi fungsi penguncian TiDB Cloud](https://docs.pingcap.com/tidbcloud/locking-functions/)
+
+| Pemeriksaan | Hasil |
+|---|---|
+| PHPUnit | 11 tes dan 36 asersi lulus. Mencakup jabatan tunggal, jabatan paralel, jeda kerja, nama mirip, tanggal lama, promosi, pencegahan duplikat, dan rollback ketika penambahan gagal. |
+| HTTP SQLite | Rute publik dan pratinjau beranda, login, autentikasi, CSRF, tambah perusahaan dan jabatan, edit, akhiri, hapus, penolakan jabatan lama dari perusahaan berbeda, serta rollback duplikat lulus. |
+| Chrome | Light Mode, Dark Mode, dan System Theme pada 1440 px dan 390 px lulus. Formulir memuat nama perusahaan, menampilkan opsi mengakhiri jabatan sebelumnya, dan membuka dialog edit, akhir jabatan, serta hapus melalui menu admin. |
+| Lint | Sepuluh berkas PHP lulus lint. Pemeriksaan sintaks JavaScript admin dan `git diff --check` lulus. |
+| Lingkungan aktif | Pemeriksaan TiDB dibatasi pada SELECT. Semua pengujian tulis memakai SQLite terisolasi. |
+
+## Tautan Admin Experience di sidebar · 10 Desember 2026
+
+Tautan **Administrator → Admin Experience** tersedia di sidebar publik. Tautan membuka halaman login ketika sesi belum aktif dan halaman pengelolaan pengalaman ketika sesi aktif. Indikator menu aktif mengikuti halaman tujuan. Akses langsung ke panel admin tetap memerlukan autentikasi.
+
+Lint PHP, 5 tes PHPUnit dengan 6 asersi, serta pengujian HTTP pada salinan SQLite lulus. Pengujian mencakup keberadaan tautan di halaman publik, tujuan tautan sebelum login dan setelah logout, tujuan ketika sesi aktif, indikator menu aktif, dan pengalihan dari rute admin ketika sesi belum aktif.
+
+## Koreksi duplikasi Work Experience · 10 Desember 2026
+
+| Lapisan yang diperiksa | Temuan |
+|---|---|
+| Controller publik | `Home::workHistory()` selalu menggabungkan hasil kueri dengan empat entri profil lama dari `Portfolio::pastExperience`. Empat baris database menghasilkan delapan kartu. Versi sebelum redesign juga menyertakan entri lama di view setelah hasil kueri. |
+| Model dan query | Model admin dan publik memakai tabel `experience` dengan primary key `id_experience`. Kueri publik membaca satu tabel dengan urutan ID menurun, tanpa JOIN. SELECT TiDB menemukan empat ID, masing-masing pada instansi yang berbeda. |
+| View dan fallback | Partial membuat satu kartu per elemen yang diterima. Deskripsi di tiap pasangan berbeda karena hasil database dan teks lama dipelihara di sumber yang terpisah. Penggabungan menjalankan jalur data lama bahkan ketika kueri berhasil. |
+| Seeder dan migration | Aplikasi memiliki migrasi `users` dan direktori seeder kosong. Seeder serta migrasi contoh pada suite pengujian menggunakan tabel `factories`. |
+
+| ID TiDB | Instansi |
+|---:|---|
+| 90003 | PT CBA Chemical Industry |
+| 90002 | PT Kirana Megatara |
+| 90001 | PT Baron Multi Niaga |
+| 1 | CEP-CCIT FTUI |
+
+Sumber pengalaman statis telah dihapus. Linimasa menampilkan seluruh record dari tabel `experience` dan pratinjau beranda mengambil maksimal dua. Hasil kosong dan kegagalan kueri menampilkan pesan yang sesuai. Audit TiDB terbatas pada SELECT, dengan verifikasi melalui rute GET publik lokal.
+
+| Pemeriksaan | Hasil |
+|---|---|
+| Reproduksi dan verifikasi | Salinan SQLite dari kode sebelum perbaikan menampilkan delapan kartu dari empat record. GET `/experience` dengan TiDB aktif setelah perbaikan menampilkan empat kartu dan beranda menampilkan dua. |
+| Regresi HTTP SQLite | Urutan, deskripsi asli, escaping, autentikasi, CSRF, validasi, dan CRUD lulus. Dua peran sah pada instansi yang sama tetap tampil. |
+| Keadaan kosong dan kueri gagal | Kedua pesan tampil pada beranda dan `/experience` dalam pengujian HTTP SQLite, dengan `DBDebug=false`. Kedua keadaan tidak menghasilkan kartu pengalaman. |
+| Chrome | Linimasa Light dan Dark lulus pada 1440 px dan 390 px. Pencarian, dialog detail, pengisian dan reset edit, pembatalan hapus, serta login/logout lulus. Pilihan tema bertahan setelah berpindah halaman dan logout. |
+| Lint dan PHPUnit | Tiga berkas PHP yang diubah lulus lint PHP 8.3.31 dan `git diff --check` lulus. PHPUnit 11.5.58 lulus dengan 5 tes dan 6 asersi. |
+
+## Redesign portofolio · 10 Desember 2026
+
+- Checkout dimulai dari `main` yang bersih. Setelah `git fetch origin`, branch lokal `development` mengikuti `origin/development` di `52dcb6e` dengan divergensi `0 / 0`. Perubahan redesign tersedia di working tree.
+- Beranda, proyek, pengalaman, kontak, login, dan admin pengalaman memakai layout bersama serta aset lokal. Pada redesign awal, sidebar hanya menampilkan menu admin ketika sesi aktif. PDF resume, detail J.A.R.V.I.S., dan sertifikat menunggu materi publik.
+- Pada redesign awal, pratinjau dan linimasa publik membaca model pengalaman yang sama dengan admin dan masih menyertakan catatan profil lama. Rute `/test` tetap dapat diakses dengan satu footer.
+
+| Pemeriksaan | Hasil |
+|---|---|
+| Lint dan regresi otomatis | Lint PHP 8.3.31 lulus pada 89 berkas di `app/`, `public/`, dan `tests/`. Sintaks JavaScript aplikasi dan `git diff --check` lulus. PHPUnit 11.5.58 lulus dengan 5 tes dan 6 asersi. |
+| HTTP dan SQLite terisolasi | Rute publik, header keamanan, pembatasan akses admin, login gagal dan berhasil, regenerasi sesi, CSRF, logout, serta validasi dan CRUD pengalaman lulus. Tambah, edit, dan hapus terlihat pada halaman publik. |
+| Kontak dan aset | Validasi server, respons sukses dan gagal dengan layanan email tiruan, respons HTTP 429 beserta `Retry-After`, dan aset lokal lulus. |
+| Chrome desktop dan mobile | Light, Dark, dan System Default lulus. Pilihan berlaku sejak frame pertama dan bertahan setelah navigasi, reload, login, dan logout. Verifikasi juga mencakup sidebar, reduced motion, indikator kontak, pencarian, paginasi, detail, edit, konfirmasi hapus, dan tata letak pada 320–1440 px. |
+| Lingkungan aktif | Verifikasi runtime memakai SQLite dan layanan email tiruan pada salinan proyek. Koneksi TiDB aktif dan pengiriman SMTP aktual belum diuji untuk redesign ini. |
+
+Screenshot tersedia untuk [beranda sebelum](docs/screenshots/beranda-sebelum.webp), [beranda terang](docs/screenshots/beranda-terang.webp), [beranda gelap](docs/screenshots/beranda-gelap.webp), [beranda mobile](docs/screenshots/beranda-mobile-gelap.webp), dan [admin pengalaman](docs/screenshots/admin-pengalaman-gelap.webp). Screenshot admin memakai data fiktif.
+
+## Arsip 28 November 2026
+
+Pada saat itu perbaikan keamanan berada di working tree branch `development` yang dibuat dari `main`. Commit dasar `development`, `main`, dan `origin/main` sama di `524bdf5`.
 
 ## Sinkronisasi Git
 

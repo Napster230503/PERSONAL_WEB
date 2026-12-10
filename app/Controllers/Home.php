@@ -2,14 +2,22 @@
 
 namespace App\Controllers;
 
+use App\Libraries\ExperienceTimeline;
 use App\Models\admin_side\admin_experience\model_experience;
 use CodeIgniter\Database\Exceptions\DatabaseException;
+use Config\Portfolio;
 
 class Home extends BaseController
 {
     public function index()
     {
-        return view('home_page/index');
+        $portfolio = config(Portfolio::class);
+
+        return view('home_page/index', [
+            'experiences' => $this->workHistory(2),
+            'projects' => array_slice($portfolio->projects, 0, 2),
+            'resume' => is_file(FCPATH . $portfolio->resume) ? $portfolio->resume : null,
+        ]);
     }
 
     public function contact()
@@ -19,14 +27,33 @@ class Home extends BaseController
 
     public function experience()
     {
+        $positions = $this->workHistory();
+
+        return view('home_page/experience', [
+            'groups' => $positions === null ? null : ExperienceTimeline::group($positions),
+        ]);
+    }
+
+    public function projects()
+    {
+        return view('home_page/projects', ['projects' => config(Portfolio::class)->projects]);
+    }
+
+    private function workHistory(?int $limit = null): ?array
+    {
         try {
-            $experiences = (new model_experience())->orderBy('id_experience', 'DESC')->findAll();
+            $result = (new model_experience())->builder()->orderBy('id_experience', 'DESC')->get($limit);
         } catch (DatabaseException) {
-            log_message('error', 'Data pengalaman untuk halaman publik tidak dapat dimuat.');
-            $experiences = [];
+            $result = false;
         }
 
-        return view('home_page/experience', ['experiences' => $experiences]);
+        if ($result === false) {
+            log_message('error', 'Data pengalaman untuk halaman publik tidak dapat dimuat.');
+
+            return null;
+        }
+
+        return $result->getResultArray();
     }
 
     public function test()
@@ -41,7 +68,9 @@ class Home extends BaseController
         if (! $throttler->check($key, 5, 300)) {
             return $this->response->setStatusCode(429)
                 ->setHeader('Retry-After', (string) $throttler->getTokenTime())
-                ->setBody('Terlalu banyak pengiriman pesan. Silakan coba lagi nanti.');
+                ->setBody(view('home_page/contact', [
+                    'formError' => 'Terlalu banyak pengiriman pesan. Silakan coba lagi nanti.',
+                ]));
         }
 
         $name = $this->request->getPost('name');

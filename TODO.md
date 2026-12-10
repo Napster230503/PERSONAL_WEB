@@ -20,19 +20,27 @@
 
 - [x] Tinjau perbedaan dan sinkronkan checkout lokal dengan `origin/main`. Fast-forward ke `524bdf5` hanya membawa `Dockerfile`. Temuan audit aplikasi tetap berlaku.
 - [x] Perbarui tampilan admin pengalaman, termasuk pencarian, daftar kosong, dan pengosongan formulir dengan tombol reset bawaan.
+- [x] Tampilkan tautan Admin Experience di sidebar publik dan arahkan pengunjung ke login. Panel admin tetap memerlukan sesi aktif.
 - [x] Tambahkan aksi detail, edit, dan konfirmasi hapus. Lindungi rute tulis dengan autentikasi dan CSRF.
 - [x] Bedakan tambah dan edit melalui rute terpisah. Tolak isian yang tidak valid dan tampilkan hasil operasi serta pesan data tidak ditemukan.
 - [x] Tampilkan kondisi kosong di luar DataTables dan batasi gulir horizontal ke area tabel pada layar kecil.
 - [ ] Dokumentasikan skema aktual `users` dan `experience` melalui pemeriksaan yang disetujui. Ajukan migrasi `experience`, rollback, dan perubahan indeks untuk persetujuan sebelum mengubah struktur database.
 - [x] Hubungkan linimasa publik ke tabel pengalaman, tampilkan entri terbaru di atas, dan uji bahwa satu penambahan menghasilkan satu bagian baru.
 - [x] Uji bahwa edit dan hapus langsung tercermin di halaman publik dengan database terisolasi.
-- [ ] Perbaiki footer ganda pada `/test` bila halaman masih dipakai selama pengembangan. Keluarkan halaman uji dan demo AdminLTE dari area publik saat menyiapkan rilis.
+- [x] Hapus sumber pengalaman statis dari linimasa dan pratinjau beranda. Verifikasi empat record TiDB dengan SELECT serta uji kondisi tabel kosong dan kueri gagal.
+- [x] Kelompokkan jabatan per periode kerja berkelanjutan. Uji durasi overlap, perpindahan dan peran paralel, pengisian perusahaan existing, pengakhiran jabatan, dan pencegahan duplikat pada SQLite.
+- [x] Gunakan dropdown pada kolom instansi untuk **Tambah jabatan** dan verifikasi tautannya saat skrip admin tidak termuat.
+- [x] Perbaiki footer ganda pada `/test` dan keluarkan tautan uji dari sidebar.
+- [ ] Tentukan apakah rute uji dan demo AdminLTE masih diperlukan sebelum rilis publik.
 - [ ] Periksa deklarasi ekstensi OpenSSL ganda pada PHP XAMPP.
 
 ## P2 — Lengkapi CV dan portofolio
 
-- [ ] Tambahkan PDF CV yang siap dipublikasikan dan hubungkan tombol unduh ke berkasnya.
-- [ ] Buat halaman proyek portofolio. Tentukan konten dan kebutuhan admin sebelum merancang perubahan skema.
+- [x] Selesaikan redesign portofolio dan admin dengan tema Light, Dark, dan System Default.
+- [x] Tambahkan halaman `/projects` dari konten publik yang terverifikasi, termasuk dua kontribusi web dari riwayat pengalaman.
+- [ ] Siapkan PDF resume yang boleh dipublikasikan di `public/assets/files/fahmi-alamsyah-resume.pdf`. Beranda menampilkan status *Coming Soon* saat PDF belum tersedia.
+- [ ] Lengkapi detail, teknologi, dan screenshot J.A.R.V.I.S. serta daftar sertifikat setelah materi publik tersedia.
+- [ ] Tentukan kebutuhan pengelolaan proyek dari admin sebelum merancang perubahan skema.
 - [ ] Tambahkan tes untuk akses admin, tambah/edit/hapus pengalaman, data kosong, kegagalan simpan, dan validasi kontak.
 
 ## P3 — Integrasi dan deployment

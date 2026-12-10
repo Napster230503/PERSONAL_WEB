@@ -1,123 +1,73 @@
 <?= $this->extend('layout/v_template') ?>
-
+<?= $this->section('title') ?>Experience<?= $this->endSection() ?>
 <?= $this->section('content') ?>
 
-<div class="content-header">
-    <div class="container-fluid">
-        <div class="d-flex align-items-center mb-5 border-bottom pb-3">
-        <i class="bi bi-briefcase fs-1 me-3 text-primary"></i> <div>
-            <h1 class="mb-1 fw-bold text-dark">Work Experience</h1>
-        </div>
-    </div>
-    </div>
-</div>
+<header class="page-heading">
+    <span class="feature-icon feature-blue"><i class="bi bi-briefcase" aria-hidden="true"></i></span>
+    <h1>Work Experience</h1>
+    <p>My roles and responsibilities across enterprise systems and web development.</p>
+</header>
 
-<div class="container-fluid">
-    <div class="custom-timeline">
-        <?php foreach ($experiences as $index => $experience) : ?>
-            <?php
-            $period = implode(' – ', array_filter([
-                trim((string) $experience['tgl_mulai']),
-                trim((string) $experience['tgl_akhir']),
-            ], static fn (string $date): bool => $date !== ''));
-            ?>
-            <div class="timeline-container <?= $index % 2 === 0 ? 'left' : 'right' ?>">
-                <?php if ($period !== '') : ?>
-                    <span class="time-label-top"><?= esc($period) ?></span>
-                <?php endif ?>
-                <div class="timeline-body-content shadow-sm">
-                    <h3 class="timeline-header-text text-dark"><?= esc(trim((string) $experience['nama_instansi']) ?: 'Pengalaman kerja') ?></h3>
-                    <?php if (trim((string) $experience['jabatan']) !== '') : ?>
-                        <p class="timeline-desc-text fw-semibold"><?= esc((string) $experience['jabatan']) ?></p>
+<?php if ($groups === null || $groups === []) : ?>
+    <?= view('home_page/timeline', ['experiences' => $groups, 'preview' => false]) ?>
+<?php else : ?>
+    <ol class="experience-timeline company-timeline">
+        <?php foreach ($groups as $company) : ?>
+            <?php $hasMultiplePositions = count($company['positions']) > 1; ?>
+            <li class="timeline-item">
+                <article class="surface timeline-card company-card">
+                    <header class="timeline-heading company-heading">
+                        <div>
+                            <h2><?= esc($company['company']) ?></h2>
+                            <?php if (! $hasMultiplePositions && $company['positions'][0]['title'] !== '') : ?>
+                                <p class="timeline-role"><?= esc($company['positions'][0]['title']) ?></p>
+                            <?php endif ?>
+                        </div>
+                        <?php if ($company['period'] !== '' || $company['duration'] !== '') : ?>
+                            <div class="company-period">
+                                <?php if ($company['period'] !== '') : ?>
+                                    <span class="timeline-period"><?= esc($company['period']) ?></span>
+                                <?php endif ?>
+                                <?php if ($company['duration'] !== '') : ?>
+                                    <span class="company-duration"><?= esc($company['duration']) ?> total</span>
+                                <?php endif ?>
+                            </div>
+                        <?php endif ?>
+                    </header>
+                    <?php if ($hasMultiplePositions) : ?>
+                        <ol class="position-timeline" aria-label="Positions at <?= esc($company['company'], 'attr') ?>">
+                            <?php foreach ($company['positions'] as $position) : ?>
+                                <li class="position-item">
+                                    <?php if ($position['title'] !== '') : ?>
+                                        <h3><?= esc($position['title']) ?></h3>
+                                    <?php endif ?>
+                                    <div class="position-meta">
+                                        <?php if ($position['period'] !== '') : ?>
+                                            <span><?= esc($position['period']) ?></span>
+                                        <?php endif ?>
+                                        <?php if ($position['current']) : ?>
+                                            <span class="status-pill status-active">Current Position</span>
+                                        <?php endif ?>
+                                    </div>
+                                    <?php if ($position['description'] !== '') : ?>
+                                        <p class="timeline-description"><?= nl2br(esc($position['description']), false) ?></p>
+                                    <?php endif ?>
+                                </li>
+                            <?php endforeach ?>
+                        </ol>
+                    <?php else : ?>
+                        <?php $position = $company['positions'][0]; ?>
+                        <?php if ($position['current']) : ?>
+                            <div class="position-meta"><span class="status-pill status-active">Current Position</span></div>
+                        <?php endif ?>
+                        <?php if ($position['description'] !== '') : ?>
+                            <p class="timeline-description"><?= nl2br(esc($position['description']), false) ?></p>
+                        <?php endif ?>
                     <?php endif ?>
-                    <?php if (trim((string) $experience['deskripsi']) !== '') : ?>
-                        <p class="timeline-desc-text mb-0"><?= nl2br(esc((string) $experience['deskripsi']), false) ?></p>
-                    <?php endif ?>
-                </div>
-            </div>
+                </article>
+            </li>
         <?php endforeach ?>
-
-        <?php
-        $legacyLeft = count($experiences) % 2 === 0 ? 'left' : 'right';
-        $legacyRight = $legacyLeft === 'left' ? 'right' : 'left';
-        ?>
-        <div class="timeline-container <?= $legacyLeft ?>">
-            <span class="time-label-top">Mar 2025 - Present</span>
-            <div class="timeline-body-content shadow-sm">
-                <h3 class="timeline-header-text text-dark">PT CBA Chemical Industry</h3>
-                <p class="timeline-desc-text">
-                    Focus on optimizing Oracle ERP systems and databases, particularly the Order Management (OM) 
-                    and Accounts Receivable (AR) modules.
-                </p><br>
-                <p><b>Job Description:</b></p>
-                <ul class="timeline-desc-text">
-                    <li>Perform maintenance in Oracle applications that will be run by Marketing Support, 
-                        Logistics,  Supply Chain, and Accounting .
-                    </li>
-                    <li>
-                        Add function based on user request.
-                    </li>
-                    <li>
-                        Create new report according to user request.
-                    </li>
-                </ul>
-            </div>
-        </div>
-
-        <div class="timeline-container <?= $legacyRight ?>">
-        <span class="time-label-top">Feb 2024 - Dec 2024</span>
-            <div class="timeline-body-content shadow-sm">
-                <h3 class="timeline-header-text text-dark">PT Kirana Megatara</h3>
-                <p class="timeline-desc-text">
-                    IT System Developer
-                </p><br>
-                <p><b>Job Description:</b></p>
-                <ul class="timeline-desc-text">
-                    <li>
-                        Website portal development  in accordance with the Functional Specification (FUNSPEC) 
-                        provided using PHP and CodeIgniter 3 framework.
-                    </li>
-                    <li>
-                        Collaborate with user to gather project requirements.
-                    </li>
-                </ul>
-            </div>
-        </div>
-
-        <div class="timeline-container <?= $legacyLeft ?>">
-            <span class="time-label-top">May 2023 - Jul 2023</span>
-            <div class="timeline-body-content shadow-sm">
-                <h3 class="timeline-header-text text-dark">PT Baron Multi Niaga</h3>
-                <p class="timeline-desc-text">
-                    Front End Developer
-                </p><br>
-                <p><b>Job Description:</b></p>
-                <ul class="timeline-desc-text">
-                    <li>
-                        Creating a company profile for PT Baron Multi Niaga, in making it only using PHP Native.
-                    </li>
-                </ul>
-            </div>
-        </div>
-
-        <div class="timeline-container <?= $legacyRight ?>">
-            <span class="time-label-top">Sep 2021 - Okt 2022</span>
-            <div class="timeline-body-content shadow-sm">
-                <h3 class="timeline-header-text text-dark">CEP-CCIT FTUI</h3>
-                <p class="timeline-desc-text">
-                    Marketing Trainee CCIT Squad
-                </p><br>
-                <p><b>Job Description:</b></p>
-                <ul class="timeline-desc-text">
-                    <li>
-                        Presenting and promoting the CCIT Profesional program of the Faculty of Engineering,
-                        University of Indonesia to selected high schools throughout Indonesia.
-                    </li>
-                </ul>
-            </div>
-        </div>
-
-    </div>
-</div>
+    </ol>
+<?php endif ?>
 
 <?= $this->endSection() ?>

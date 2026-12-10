@@ -1,34 +1,31 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Login | Fahmi Admin</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
-    <style>
-        body { background-color: #f4f6f9; display: flex; align-items: center; justify-content: center; height: 100vh; }
-        .login-box { width: 400px; padding: 20px; background: white; border-radius: 10px; shadow: 0 0 10px rgba(0,0,0,0.1); }
-    </style>
-</head>
-<body>
-    <div class="login-box shadow">
-        <h3 class="text-center mb-4">Admin Login</h3>
-        
-        <?php if(session()->getFlashdata('error')): ?>
-            <div class="alert alert-danger"><?= esc((string) session()->getFlashdata('error')) ?></div>
-        <?php endif; ?>
+<?= $this->extend('layout/v_template') ?>
+<?= $this->section('title') ?>Admin Login<?= $this->endSection() ?>
+<?= $this->section('content') ?>
 
-        <form action="<?= base_url('auth/login_process') ?>" method="post">
-            <?= csrf_field() ?>
-            <div class="mb-3">
-                <label>Username</label>
-                <input type="text" name="username" class="form-control" autocomplete="username" required>
-            </div>
-            <div class="mb-3">
-                <label>Password</label>
-                <input type="password" name="password" class="form-control" autocomplete="current-password" required>
-            </div>
-            <button type="submit" class="btn btn-primary w-100">Sign In</button>
-        </form>
+<div class="surface login-panel">
+    <div class="login-cover" aria-hidden="true">
+        <div class="login-cover-icon"><i class="bi bi-shield-lock"></i></div>
     </div>
-</body>
-</html>
+    <section class="login-content" aria-labelledby="login-title">
+        <a class="text-link login-back" href="<?= esc(base_url(), 'attr') ?>">
+            <i class="bi bi-arrow-left" aria-hidden="true"></i> Back to portfolio
+        </a>
+        <h1 id="login-title">Admin Login</h1>
+        <p>Sign in to manage work experience.</p>
+        <?= view('layout/notifications') ?>
+        <form action="<?= esc(base_url('auth/login_process'), 'attr') ?>" method="post" class="vstack gap-3">
+            <?= csrf_field() ?>
+            <div>
+                <label for="username" class="form-label">Username</label>
+                <input type="text" name="username" id="username" class="form-control" autocomplete="username" maxlength="100" required>
+            </div>
+            <div>
+                <label for="password" class="form-label">Password</label>
+                <input type="password" name="password" id="password" class="form-control" autocomplete="current-password" required>
+            </div>
+            <button type="submit" class="btn btn-primary w-100">Sign In <i class="bi bi-arrow-right" aria-hidden="true"></i></button>
+        </form>
+    </section>
+</div>
+
+<?= $this->endSection() ?>

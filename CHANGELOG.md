@@ -2,6 +2,18 @@
 
 Riwayat aplikasi menggunakan tanggal commit Git yang tercatat. Entri aktivitas lokal menggunakan tanggal pelaksanaan dan mencatat perubahan dokumentasi yang belum di-commit.
 
+## 2026-12-10
+
+- Mengganti kolom instansi di mode **Tambah jabatan** dengan dropdown perusahaan yang sudah terdaftar.
+- Mengelompokkan linimasa Work Experience per periode kerja di perusahaan, menampilkan durasi gabungan dan jabatan aktif, serta menambah alur admin untuk memilih perusahaan existing dan mengakhiri jabatan secara eksplisit. Tabel `experience` tetap memakai satu record per jabatan.
+- Menampilkan tautan Admin Experience di sidebar sebelum dan sesudah login. Tujuan tautan mengikuti status sesi.
+- Menghapus penggabungan pengalaman statis dari linimasa publik dan pratinjau. Keduanya membaca tabel `experience` dan menampilkan pesan khusus saat data kosong atau gagal dimuat. SELECT TiDB dan GET lokal mengonfirmasi empat entri asli tampil sekali masing-masing.
+- Membuat ulang tampilan beranda, pengalaman, kontak, login, dan admin pengalaman dalam layout portofolio yang memakai AdminLTE, Bootstrap, dan aset lokal.
+- Menambahkan preferensi tema yang tersimpan, menu mobile, dan mode sidebar ringkas.
+- Menambahkan rute `/projects`, pratinjau pengalaman berbasis database di beranda, dan linimasa ringkas. Rute `/test` memakai footer bersama satu kali.
+- Menambahkan batas input di formulir kontak, indikator pengiriman, serta notifikasi bertema termasuk respons pembatasan laju HTTP 429.
+- Menyimpan screenshot sebelum dan sesudah di [docs/screenshots](docs/screenshots). Tampilan awal mengikuti referensi [Tabler](https://tabler.io/), [demo Tabler](https://preview.tabler.io/), [shadcn/ui](https://ui.shadcn.com/), dan [portofolio developer di Dribbble](https://dribbble.com/search/developer-portfolio).
+
 ## 2026-11-28
 
 - Menambahkan `AGENTS.md`, `MEMORY.md`, `PROGRESS.md`, `TODO.md`, dan `CHANGELOG.md` untuk mendokumentasikan aturan kerja, konteks proyek, kondisi yang telah diperiksa, rencana pengembangan, dan riwayat perubahan. Entri dokumentasi ini belum di-commit.

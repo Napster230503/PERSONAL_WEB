@@ -3,8 +3,11 @@
 namespace App\Controllers\admin_side\admin_experience;
 
 use App\Controllers\BaseController;
+use App\Libraries\ExperienceDate;
+use App\Libraries\ExperienceTimeline;
 use App\Models\admin_side\admin_experience\model_experience;
 use CodeIgniter\Database\Exceptions\DatabaseException;
+use DomainException;
 
 class controller_experience extends BaseController
 {
@@ -17,77 +20,116 @@ class controller_experience extends BaseController
 
     public function index()
     {
-        $data = [
-            'title'      => 'Manage Experience',
-            'experience' => $this->experienceModel->findAll(),
-        ];
+        $positions = $this->experienceModel->orderBy('id_experience', 'ASC')->findAll();
+        $companies = [];
+        $companyKeys = [];
 
-        return view('admin_side/admin_experience/admin_experience', $data);
+        foreach ($positions as &$position) {
+            $position['open'] = ExperienceDate::isOpenEnd((string) $position['tgl_akhir']);
+            $company = (string) $position['nama_instansi'];
+            $key = ExperienceTimeline::nameKey($company);
+            if ($key === '') {
+                continue;
+            }
+            if (! isset($companyKeys[$key])) {
+                $companyKeys[$key] = (string) $position['id_experience'];
+                $companies[$companyKeys[$key]] = ['name' => $company, 'openPositions' => []];
+            }
+            if ($position['open']) {
+                $companies[$companyKeys[$key]]['openPositions'][] = [
+                    'id' => (string) $position['id_experience'],
+                    'title' => $position['jabatan'],
+                    'start' => $position['tgl_mulai'],
+                ];
+            }
+        }
+        unset($position);
+
+        uasort($companies, static fn (array $a, array $b): int => strnatcasecmp($a['name'], $b['name']));
+
+        return view('admin_side/admin_experience/admin_experience', [
+            'title' => 'Manage Experience',
+            'experience' => $positions,
+            'companies' => $companies,
+            'addingPosition' => $companies !== [] && $this->request->getGet('mode') === 'position',
+        ]);
     }
 
     public function save()
     {
-        return $this->persist();
+        return $this->change('Jabatan berhasil ditambahkan.', function (): void {
+            $fields = $this->input('company_position_id', 'previous_position_id', 'previous_end_date');
+            $this->experienceModel->addPosition(
+                $this->positionInput(),
+                $fields['company_position_id'],
+                $fields['previous_position_id'],
+                $fields['previous_end_date'],
+            );
+        });
     }
 
     public function update(string $id)
     {
-        return $this->persist($id);
+        return $this->change('Jabatan berhasil diperbarui.', function () use ($id): void {
+            $this->experienceModel->editPosition($id, $this->positionInput());
+        });
+    }
+
+    public function end(string $id)
+    {
+        return $this->change('Jabatan berhasil diakhiri.', function () use ($id): void {
+            $this->experienceModel->endPosition($id, $this->input('end_date')['end_date']);
+        });
     }
 
     public function delete(string $id)
     {
-        $redirect = redirect()->to(base_url('admin/experience'));
-
-        try {
-            if (! $this->experienceModel->delete($id)) {
-                return $redirect->with('error', 'Pengalaman gagal dihapus. Silakan coba lagi.');
-            }
-
-            if ($this->experienceModel->affectedRows() === 0) {
-                return $redirect->with('error', 'Pengalaman tidak ditemukan atau sudah dihapus.');
-            }
-        } catch (DatabaseException) {
-            return $redirect->with('error', 'Pengalaman gagal dihapus. Silakan coba lagi.');
-        }
-
-        return $redirect->with('success', 'Pengalaman berhasil dihapus.');
+        return $this->change('Jabatan berhasil dihapus.', function () use ($id): void {
+            $this->experienceModel->deletePosition($id);
+        });
     }
 
-    private function persist(?string $id = null)
+    private function positionInput(): array
     {
-        $redirect = redirect()->to(base_url('admin/experience'));
-        $data = [];
+        $data = $this->input('nama_instansi', 'jabatan', 'tgl_mulai', 'tgl_akhir', 'deskripsi', 'currently_working');
+        if (! in_array($data['currently_working'], ['', '1'], true)) {
+            throw new DomainException('Status jabatan tidak valid.');
+        }
+        if ($data['currently_working'] === '1'
+            || ($data['tgl_akhir'] !== '' && ExperienceDate::isOpenEnd($data['tgl_akhir']))) {
+            $data['tgl_akhir'] = null;
+        }
+        unset($data['currently_working']);
 
-        foreach (['tgl_mulai', 'tgl_akhir', 'nama_instansi', 'jabatan', 'deskripsi'] as $field) {
+        return $data;
+    }
+
+    private function input(string ...$fields): array
+    {
+        $data = [];
+        foreach ($fields as $field) {
             $value = $this->request->getPost($field);
             if ($value !== null && ! is_string($value)) {
-                return $redirect->with('error', 'Isian pengalaman tidak valid.');
+                throw new DomainException('Isian pengalaman tidak valid.');
             }
-
             $data[$field] = trim((string) $value);
         }
 
-        if (implode('', $data) === '') {
-            return $redirect->with('error', 'Isi setidaknya satu kolom pengalaman.');
-        }
+        return $data;
+    }
+
+    private function change(string $message, callable $action)
+    {
+        $redirect = redirect()->to(base_url('admin/experience'));
 
         try {
-            $saved = $id === null
-                ? $this->experienceModel->insert($data) !== false
-                : $this->experienceModel->update($id, $data);
-
-            if (! $saved) {
-                return $redirect->with('error', 'Pengalaman gagal disimpan. Silakan coba lagi.');
-            }
-
-            if ($id !== null && $this->experienceModel->affectedRows() === 0 && $this->experienceModel->find($id) === null) {
-                return $redirect->with('error', 'Pengalaman yang ingin diedit tidak ditemukan.');
-            }
+            $action();
+        } catch (DomainException $failure) {
+            return $redirect->with('error', $failure->getMessage());
         } catch (DatabaseException) {
-            return $redirect->with('error', 'Pengalaman gagal disimpan. Silakan coba lagi.');
+            return $redirect->with('error', 'Perubahan pengalaman gagal disimpan. Silakan coba lagi.');
         }
 
-        return $redirect->with('success', $id === null ? 'Pengalaman berhasil ditambahkan.' : 'Pengalaman berhasil diperbarui.');
+        return $redirect->with('success', $message);
     }
 }
