@@ -4,6 +4,7 @@ Riwayat aplikasi menggunakan tanggal commit Git yang tercatat. Entri aktivitas l
 
 ## 2026-12-10
 
+- Menambahkan tiga Featured Projects, subproyek Kiranaku, daftar repositori publik GitHub dengan cache dan filter, serta Admin Projects untuk publikasi, unggahan thumbnail, dan sinkronisasi.
 - Mengganti kolom instansi di mode **Tambah jabatan** dengan dropdown perusahaan yang sudah terdaftar.
 - Mengelompokkan linimasa Work Experience per periode kerja di perusahaan, menampilkan durasi gabungan dan jabatan aktif, serta menambah alur admin untuk memilih perusahaan existing dan mengakhiri jabatan secara eksplisit. Tabel `experience` tetap memakai satu record per jabatan.
 - Menampilkan tautan Admin Experience di sidebar sebelum dan sesudah login. Tujuan tautan mengikuti status sesi.

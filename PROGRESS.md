@@ -1,5 +1,20 @@
 # Progres PERSONAL_WEB
 
+## Featured Projects dan integrasi GitHub · 10 Desember 2026
+
+- Halaman Projects menampilkan J.A.R.V.I.S., Kirana Megatara Web Portal dengan tiga subproyek Kiranaku, dan Baron Multi Niaga Company Profile. J.A.R.V.I.S. berstatus **In Development** dan memakai placeholder thumbnail. Bagian **Other GitHub Projects** memuat repositori publik dari akun yang dikonfigurasi, termasuk PERSONAL_WEB, dengan indikator fork dan arsip bila tersedia.
+- REST API dibaca sesuai tautan pagination. Cache GitHub memakai jeda percobaan ulang saat koneksi gagal atau batas laju tercapai. Hanya repositori publik milik akun yang cocok diterima. [Repositori pengguna](https://docs.github.com/en/rest/repos/repos#list-repositories-for-a-user) [Pagination](https://docs.github.com/en/rest/using-the-rest-api/using-pagination-in-the-rest-api) [Batas laju](https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api)
+- Audit SELECT metadata TiDB menemukan tabel `experience`, `migrations`, dan `users`. Admin Projects memakai katalog JSON di `writable/` untuk menyimpan proyek, subproyek, publikasi, dan penyesuaian lokal. Unggahan thumbnail divalidasi dan disajikan melalui rute yang memeriksa status publikasi. Rute tulis admin memakai autentikasi dan CSRF.
+
+| Pemeriksaan | Hasil |
+|---|---|
+| PHPUnit | 17 tes dan 65 asersi lulus. Mencakup pagination, repositori duplikat dan privat, pengecualian JARVIS, cache, rate limit, timeout, subproyek, publikasi, dan pelestarian pengaturan saat metadata berubah. |
+| HTTP dan lingkungan uji | Otorisasi, CSRF, CRUD proyek dan subproyek, draft, publish/unpublish, penolakan unggahan yang bukan gambar, dan visibilitas thumbnail lulus. Sinkronisasi dengan API GitHub publik mempertahankan deskripsi, status, dan thumbnail serta penanda proyek terhapus. Rute beranda, pengalaman, kontak, dan halaman uji tetap dapat diakses. Autentikasi dan Experience memakai SQLite. Katalog proyek memakai direktori `writable/` pada salinan uji. |
+| Chrome | Data GitHub publik aktual, indikator loading, filter pencarian, filter teknologi dan kategori, serta subproyek yang dapat dibuka lulus. Tampilan diuji pada 1440 dan 390 px, termasuk Light, Dark, System Theme, dan navigasi Admin Projects. |
+| Lint | Lint 16 berkas PHP dan sintaks JavaScript proyek lulus. |
+
+Screenshot tersedia untuk [Featured Projects](docs/screenshots/projects-featured-desktop.webp), [Other GitHub Projects](docs/screenshots/projects-github-desktop.webp), [mobile gelap](docs/screenshots/projects-mobile-dark.webp), dan [Admin Projects](docs/screenshots/admin-projects-desktop.webp).
+
 ## Pemilihan instansi untuk jabatan baru · 10 Desember 2026
 
 Mode **Tambah jabatan** menampilkan satu kolom **Instansi atau perusahaan** berbentuk dropdown. Formulir mengirim referensi perusahaan terpilih dan controller tetap menggunakan data perusahaan dari database. Tautan **Tambah jabatan** juga dapat membuka mode tersebut melalui GET ketika skrip admin tidak termuat.

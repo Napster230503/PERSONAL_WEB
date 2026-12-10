@@ -1,0 +1,258 @@
+.project-page-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.catalog-filters {
+    display: grid;
+    grid-template-columns: minmax(0, 1.8fr) repeat(2, minmax(0, 1fr));
+    gap: .85rem;
+    margin-bottom: 2.25rem;
+    padding: 1rem 1.15rem;
+}
+
+.catalog-section + .catalog-section {
+    margin-top: 2.5rem;
+}
+
+.catalog-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: 1rem;
+    align-items: start;
+}
+
+.catalog-featured .catalog-grid {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 17.5rem), 1fr));
+}
+
+.catalog-card {
+    min-width: 0;
+}
+
+.catalog-featured .catalog-card > .project-visual {
+    height: clamp(9rem, 12vw, 11rem);
+}
+
+.catalog-card .catalog-visual-compact {
+    height: 8.5rem;
+}
+
+.catalog-card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .35rem .55rem;
+    color: var(--portfolio-secondary);
+    font-size: .74rem;
+}
+
+.catalog-category {
+    font-weight: 650;
+}
+
+.catalog-card-content {
+    gap: .65rem;
+}
+
+.catalog-card-heading,
+.catalog-card .catalog-summary,
+.catalog-card .catalog-subtitle,
+.catalog-card .tag-list {
+    margin: 0;
+}
+
+.catalog-card .catalog-subtitle {
+    color: var(--portfolio-link);
+    font-weight: 650;
+}
+
+.catalog-card .catalog-summary {
+    overflow-wrap: anywhere;
+}
+
+.catalog-details {
+    border-top: 1px solid var(--portfolio-border);
+    padding-top: .6rem;
+}
+
+.catalog-details summary,
+.catalog-subproject summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .6rem;
+    color: var(--portfolio-link);
+    font-size: .83rem;
+    font-weight: 700;
+    cursor: pointer;
+    list-style: none;
+    overflow-wrap: anywhere;
+}
+
+.catalog-details summary::-webkit-details-marker,
+.catalog-subproject summary::-webkit-details-marker,
+.project-delete summary::-webkit-details-marker {
+    display: none;
+}
+
+.catalog-details summary .bi,
+.catalog-subproject summary .bi {
+    flex: none;
+}
+
+.catalog-details[open] > summary .bi,
+.catalog-subproject[open] > summary .bi {
+    transform: rotate(180deg);
+}
+
+.catalog-details[open] > summary {
+    margin-bottom: .65rem;
+}
+
+.catalog-project-facts {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: .2rem .65rem;
+    margin-bottom: .65rem;
+    font-size: .82rem;
+}
+
+.catalog-project-facts dd {
+    margin: 0;
+    color: var(--portfolio-secondary);
+    overflow-wrap: anywhere;
+}
+
+.catalog-subprojects {
+    display: grid;
+    gap: .4rem;
+}
+
+.catalog-subproject {
+    padding: .6rem .7rem;
+    border: 1px solid var(--portfolio-border);
+    border-radius: .65rem;
+    background: var(--portfolio-panel);
+}
+
+.catalog-subproject[open] > summary {
+    margin-bottom: .65rem;
+}
+
+.catalog-subproject p:last-child {
+    margin-bottom: 0;
+}
+
+.catalog-subproject p {
+    overflow-wrap: anywhere;
+}
+
+.catalog-repository-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: .4rem .75rem;
+    margin-top: .15rem;
+    color: var(--portfolio-secondary);
+    font-size: .8rem;
+}
+
+.catalog-message {
+    padding: .85rem 1rem;
+    margin-bottom: 1rem;
+    color: var(--portfolio-secondary);
+    font-size: .88rem;
+}
+
+.catalog-message .spinner-border {
+    margin-right: .4rem;
+    color: var(--portfolio-primary);
+}
+
+.project-action-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: .45rem;
+}
+
+.project-admin-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: .65rem 1rem;
+    padding: .85rem 1.25rem;
+}
+
+.project-admin-row + .project-admin-row {
+    border-top: 1px solid var(--portfolio-border);
+}
+
+.project-admin-row-title {
+    min-width: 0;
+}
+
+.project-admin-row-title h3 {
+    margin: 0 0 .3rem;
+    font-size: .96rem;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.project-delete summary {
+    list-style: none;
+}
+
+.project-delete-panel {
+    max-width: 16rem;
+    margin-top: .4rem;
+    padding: .65rem;
+    font-size: .8rem;
+    overflow-wrap: anywhere;
+}
+
+.project-delete-panel p {
+    margin-bottom: .55rem;
+}
+
+.project-editor-grid {
+    display: grid;
+    gap: 1rem;
+    align-items: start;
+    grid-template-columns: minmax(0, 1fr) minmax(15rem, .65fr);
+}
+
+.project-editor-grid .form-panel {
+    min-width: 0;
+}
+
+.project-editor-thumbnail {
+    display: block;
+    width: min(100%, 14rem);
+    height: auto;
+    margin: 0 0 .6rem;
+    border: 1px solid var(--portfolio-border);
+    border-radius: .55rem;
+}
+
+@media (max-width: 790px) {
+    .project-editor-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 580px) {
+    .catalog-filters {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .project-admin-row {
+        padding-inline: .85rem;
+    }
+}

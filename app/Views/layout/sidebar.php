@@ -51,6 +51,15 @@ $adminPath = $isAdmin ? 'admin/experience' : 'login';
                         <span class="sidebar-label">Admin Experience</span>
                     </a>
                 </li>
+                <?php if ($isAdmin) : ?>
+                    <li>
+                        <a class="sidebar-link" href="<?= esc(base_url('admin/projects'), 'attr') ?>"
+                           title="Admin Projects" <?= url_is('admin/projects*') ? 'aria-current="page"' : '' ?>>
+                            <i class="bi bi-folder2-open" aria-hidden="true"></i>
+                            <span class="sidebar-label">Admin Projects</span>
+                        </a>
+                    </li>
+                <?php endif ?>
             </ul>
         </nav>
 

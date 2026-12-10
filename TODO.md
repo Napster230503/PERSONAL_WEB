@@ -39,8 +39,9 @@
 - [x] Selesaikan redesign portofolio dan admin dengan tema Light, Dark, dan System Default.
 - [x] Tambahkan halaman `/projects` dari konten publik yang terverifikasi, termasuk dua kontribusi web dari riwayat pengalaman.
 - [ ] Siapkan PDF resume yang boleh dipublikasikan di `public/assets/files/fahmi-alamsyah-resume.pdf`. Beranda menampilkan status *Coming Soon* saat PDF belum tersedia.
-- [ ] Lengkapi detail, teknologi, dan screenshot J.A.R.V.I.S. serta daftar sertifikat setelah materi publik tersedia.
-- [ ] Tentukan kebutuhan pengelolaan proyek dari admin sebelum merancang perubahan skema.
+- [x] Tampilkan tiga Featured Projects, tiga subproyek Kiranaku, dan daftar repositori GitHub publik yang dapat dicari dan disaring.
+- [x] Tambahkan Admin Projects untuk pengelolaan proyek, subproyek, publikasi, thumbnail, dan sinkronisasi GitHub dengan penyimpanan di `writable/`.
+- [ ] Ganti placeholder J.A.R.V.I.S. dan lengkapi daftar sertifikat setelah materi publik tersedia.
 - [ ] Tambahkan tes untuk akses admin, tambah/edit/hapus pengalaman, data kosong, kegagalan simpan, dan validasi kontak.
 
 ## P3 — Integrasi dan deployment

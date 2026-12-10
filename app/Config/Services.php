@@ -2,6 +2,8 @@
 
 namespace Config;
 
+use App\Libraries\GitHubRepositories;
+use App\Libraries\ProjectCatalog;
 use CodeIgniter\Config\BaseService;
 
 /**
@@ -19,14 +21,21 @@ use CodeIgniter\Config\BaseService;
  */
 class Services extends BaseService
 {
-    /*
-     * public static function example($getShared = true)
-     * {
-     *     if ($getShared) {
-     *         return static::getSharedInstance('example');
-     *     }
-     *
-     *     return new \CodeIgniter\Example();
-     * }
-     */
+    public static function githubRepositories(bool $getShared = true): GitHubRepositories
+    {
+        if ($getShared) {
+            return static::getSharedInstance('githubRepositories');
+        }
+
+        return new GitHubRepositories(config(ProjectPortfolio::class), static::cache());
+    }
+
+    public static function projectCatalog(bool $getShared = true): ProjectCatalog
+    {
+        if ($getShared) {
+            return static::getSharedInstance('projectCatalog');
+        }
+
+        return new ProjectCatalog(config(ProjectPortfolio::class));
+    }
 }

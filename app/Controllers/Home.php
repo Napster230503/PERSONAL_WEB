@@ -34,11 +34,6 @@ class Home extends BaseController
         ]);
     }
 
-    public function projects()
-    {
-        return view('home_page/projects', ['projects' => config(Portfolio::class)->projects]);
-    }
-
     private function workHistory(?int $limit = null): ?array
     {
         try {
