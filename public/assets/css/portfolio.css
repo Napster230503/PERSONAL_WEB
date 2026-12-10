@@ -485,7 +485,7 @@ html {
 }
 
 @media (min-width: 992px) {
-    :root[data-sidebar-collapsed="true"] {
+    :root[data-sidebar-collapsed="true"]:not([data-sidebar-preview]) {
         --sidebar-width: var(--sidebar-collapsed-width);
     }
 
@@ -493,21 +493,12 @@ html {
         transition: grid-template-columns var(--sidebar-transition);
     }
 
-    .portfolio-sidebar {
-        width: var(--sidebar-width);
-        padding: 0;
-        border: 0;
-        background: transparent;
+    .sidebar-inner {
+        overflow-x: hidden;
     }
 
-    .sidebar-inner {
-        width: var(--sidebar-expanded-width);
-        max-width: var(--sidebar-width);
-        overflow-x: hidden;
-        padding-inline: .875rem;
-        border-inline-end: 1px solid rgb(148 163 184 / .14);
-        background: var(--portfolio-sidebar);
-        transition: max-width var(--sidebar-transition), box-shadow var(--sidebar-transition);
+    .sidebar-brand-link {
+        min-width: 0;
     }
 
     .sidebar-caption {
@@ -520,16 +511,6 @@ html {
 
     [data-sidebar-collapsed="true"]:not([data-sidebar-preview]) .sidebar-label {
         opacity: 0;
-    }
-
-    /* Open the pointer area immediately while the panel slides over the fixed grid track. */
-    [data-sidebar-preview] .portfolio-sidebar {
-        width: var(--sidebar-expanded-width);
-    }
-
-    [data-sidebar-preview] .sidebar-inner {
-        max-width: var(--sidebar-expanded-width);
-        box-shadow: .5rem 0 1.25rem rgb(2 6 23 / .2);
     }
 }
 

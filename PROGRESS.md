@@ -1,5 +1,11 @@
 # Progres PERSONAL_WEB
 
+## Perbaikan layout hover sidebar desktop · 10 Desember 2026
+
+Panel hover sebelumnya melebar di atas kolom grid yang tetap ringkas. Kini `--sidebar-width` menentukan lebar kolom grid untuk mode ringkas, hover, dan terbuka permanen. Sidebar mengikuti lebar kolomnya, sehingga header, konten, dan footer menyesuaikan ruang dalam transisi 220 ms yang sama. JavaScript tetap mengelola hover, fokus, dan preferensi manual. Pada viewport kecil, hamburger membuka overlay.
+
+Regresi Chrome pada desktop 1440 px mencakup sinkronisasi sidebar dan konten selama animasi, mouse leave, hamburger, preferensi, Tab, Escape, tiga tema, dan navigasi admin dengan SQLite. Pada 992 px, header, konten, dan footer mengikuti kedua lebar sidebar tanpa scroll horizontal pada beranda, Experience, Projects, Contact, login, Admin Experience, dan Admin Projects. Pengujian emulasi sentuh lulus pada 390, 820, dan 1100 px. PHPUnit lulus dengan 17 tes dan 65 asersi.
+
 ## Sidebar Expand on Hover · 10 Desember 2026
 
 Sidebar publik dan admin memakai layout portofolio bersama. Hover bawaan AdminLTE bergantung pada kelas dan struktur menu `PushMenu`, sementara layout ini sudah mengelola grid, preferensi, dan panel mobile sendiri. Transisi 220 ms diterapkan pada panel sidebar. Kolom grid tetap selebar mode ringkas selama hover atau fokus keyboard. Preferensi `sidebar-state` disimpan saat tombol hamburger mengubah mode desktop.
