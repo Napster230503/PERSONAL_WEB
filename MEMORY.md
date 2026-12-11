@@ -50,6 +50,7 @@ Cache repositori GitHub terpisah dari katalog. Daftar publik disegarkan setiap 1
 - Pertahankan TiDB Cloud selama konektivitas, TLS, batas penggunaan, dan biayanya sesuai. Perubahan struktur database memerlukan persetujuan pengguna.
 - Utamakan pengamanan autentikasi, rahasia, dan formulir sebelum publikasi.
 - Gunakan environment atau secret store untuk konfigurasi sensitif saat runtime. Pertahankan pengecualian konfigurasi lokal, log, dan sesi di Git serta konteks build Docker.
+- Deployment Render memakai Docker PHP 8.2, Apache di `public/`, serta variabel CI4 berformat underscore. Image mengaktifkan verifikasi sertifikat MySQLi dengan CA sistem. Konfigurasi Apache dan default environment image hanya berlaku di Docker. Sesi, katalog Admin Projects, dan thumbnail lokal tunduk pada filesystem sementara Render Free. Lihat [ENVIRONMENT.md](ENVIRONMENT.md).
 - Formulir aplikasi memakai CSRF berbasis sesi. Formulir kontak memvalidasi input, mengirim isi sebagai teks biasa, dan membatasi pengiriman per IP. Endpoint publik pembuatan akun awal telah ditutup.
 - Target jangka panjang adalah menyelesaikan CV dan portofolio, mengintegrasikan Codex Cloud dengan GitHub, mengirim notifikasi penyelesaian tugas melalui WhatsApp, dan melakukan deployment dengan hosting serta subdomain gratis. Target biaya tambahan adalah **Rp0**. Integrasi dan hosting tersebut masih berupa target sehingga kelayakan teknis, kuota, dan syarat biaya perlu diverifikasi pada tahap implementasi.
 

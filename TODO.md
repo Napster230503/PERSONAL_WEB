@@ -13,7 +13,8 @@
 - [x] Validasi input kontak di server, kirim pesan sebagai teks biasa, dan batasi laju pengiriman.
 - [ ] Verifikasi konfigurasi TLS TiDB di lingkungan yang diizinkan. Siapkan HTTPS, cookie `Secure`, document root `public/`, dan URL dasar per lingkungan sebelum deployment.
 - [x] Tambahkan `.dockerignore` untuk mengecualikan `.env`, `.git/`, log, dan sesi runtime.
-- [ ] Verifikasi konteks build dan cara memasok rahasia saat runtime ketika pengujian Docker telah diizinkan.
+- [x] Siapkan Dockerfile dan dokumentasikan environment runtime Render dengan verifikasi sertifikat TiDB.
+- [ ] Jalankan build dan smoke test kontainer pada mesin dengan Docker. Setelah deployment disetujui, verifikasi layanan Render dan cipher TiDB dari runtime Render.
 - [ ] Cocokkan advisori CodeIgniter dengan versi yang digunakan, perbarui ke rilis perbaikan yang kompatibel, lalu uji kembali alur publik dan admin.
 
 ## P1 — Bug dan penyelesaian alur pengalaman

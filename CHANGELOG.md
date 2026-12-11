@@ -4,6 +4,7 @@ Riwayat aplikasi menggunakan tanggal commit Git yang tercatat. Entri aktivitas l
 
 ## 2026-12-11
 
+- Menyiapkan image Docker PHP 8.2 untuk Render dengan dependensi produksi, port dinamis, document root `public/`, dan verifikasi sertifikat TiDB.
 - Mengembalikan menu Admin untuk pengunjung tanpa sesi dan melanjutkan ke halaman admin yang dipilih setelah login.
 
 ## 2026-12-10

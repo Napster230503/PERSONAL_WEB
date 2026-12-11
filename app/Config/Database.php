@@ -39,6 +39,7 @@ class Database extends Config
         'swapPre'      => '',
         // 'encrypt'      => false,
         'encrypt'      => [
+            'ssl_ca'     => '',
             'ssl_verify' => false,
         ],
         'compress'     => false,

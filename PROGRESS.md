@@ -1,5 +1,11 @@
 # Progres PERSONAL_WEB
 
+## Persiapan Docker untuk Render · 11 Desember 2026
+
+Dockerfile memasang dependensi produksi Composer dan ekstensi PHP pada arsitektur yang sama dengan runtime. Apache memakai document root `public/`, rewrite, `PORT`, dan batas tiga worker. Folder `writable/` dibuat dengan pemilik proses PHP. File sensitif dikecualikan dari build context dan image runtime hanya menyalin direktori aplikasi yang diperlukan. Pengaturan dashboard dan batasan paket Free dicatat di [ENVIRONMENT.md](ENVIRONMENT.md).
+
+Lint PHP, validasi Composer, pemetaan variabel underscore, regresi PHPUnit (17 tes dan 65 asersi), serta GET login XAMPP (HTTP 200) lulus. Parser Apache XAMPP juga menerima konfigurasi dari Dockerfile dengan `PORT=10000` dan jalur document root yang disesuaikan untuk pengujian Windows. Pengujian baca dari XAMPP ke TiDB Cloud dengan verifikasi sertifikat aktif menemukan cipher TLS pada sesi. Build dan runtime Docker belum diverifikasi karena Docker CLI tidak tersedia di mesin ini. Deployment Render belum dijalankan.
+
 ## Menu Admin dan tujuan setelah login · 11 Desember 2026
 
 Kondisi sesi sebelumnya menyembunyikan seluruh submenu Admin. Menu sekarang tampil sebelum dan sesudah login, sedangkan Sign out tetap mengikuti sesi. Filter admin menyimpan tujuan GET beserta query di sesi. Login berhasil memakai tujuan itu sekali, dengan Admin Experience sebagai tujuan default. Pengiriman formulir yang tertolak tetap harus diulang dari halaman admin.
