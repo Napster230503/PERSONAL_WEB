@@ -54,26 +54,24 @@ if ($isAdmin) {
                 <?php endforeach ?>
             </ul>
 
-            <?php if ($isAdmin) : ?>
-                <details class="sidebar-admin" <?= $activeAdminPath !== null ? 'open' : '' ?>>
-                    <summary class="sidebar-link<?= $activeAdminPath !== null ? ' is-active' : '' ?>" title="Admin">
-                        <i class="bi bi-shield-check" aria-hidden="true"></i>
-                        <span class="sidebar-label">Admin</span>
-                        <i class="bi bi-chevron-down sidebar-label sidebar-admin-chevron" aria-hidden="true"></i>
-                    </summary>
-                    <ul class="sidebar-links sidebar-admin-links">
-                        <?php foreach ($adminNavigation as [$label, $icon, $path]) : ?>
-                            <li>
-                                <a class="sidebar-link" href="<?= esc(base_url($path), 'attr') ?>"
-                                   <?= $activeAdminPath === $path ? 'aria-current="page"' : '' ?>>
-                                    <i class="bi bi-<?= esc($icon, 'attr') ?>" aria-hidden="true"></i>
-                                    <span class="sidebar-label"><?= esc($label) ?></span>
-                                </a>
-                            </li>
-                        <?php endforeach ?>
-                    </ul>
-                </details>
-            <?php endif ?>
+            <details class="sidebar-admin" <?= $activeAdminPath !== null ? 'open' : '' ?>>
+                <summary class="sidebar-link<?= $activeAdminPath !== null ? ' is-active' : '' ?>" title="Admin">
+                    <i class="bi bi-shield-check" aria-hidden="true"></i>
+                    <span class="sidebar-label">Admin</span>
+                    <i class="bi bi-chevron-down sidebar-label sidebar-admin-chevron" aria-hidden="true"></i>
+                </summary>
+                <ul class="sidebar-links sidebar-admin-links">
+                    <?php foreach ($adminNavigation as [$label, $icon, $path]) : ?>
+                        <li>
+                            <a class="sidebar-link" href="<?= esc(base_url($path), 'attr') ?>"
+                               <?= $activeAdminPath === $path ? 'aria-current="page"' : '' ?>>
+                                <i class="bi bi-<?= esc($icon, 'attr') ?>" aria-hidden="true"></i>
+                                <span class="sidebar-label"><?= esc($label) ?></span>
+                            </a>
+                        </li>
+                    <?php endforeach ?>
+                </ul>
+            </details>
         </nav>
 
         <div class="sidebar-bottom">

@@ -2,6 +2,10 @@
 
 Riwayat aplikasi menggunakan tanggal commit Git yang tercatat. Entri aktivitas lokal menggunakan tanggal pelaksanaan dan mencatat perubahan dokumentasi yang belum di-commit.
 
+## 2026-12-11
+
+- Mengembalikan menu Admin untuk pengunjung tanpa sesi dan melanjutkan ke halaman admin yang dipilih setelah login.
+
 ## 2026-12-10
 
 - Mengelompokkan Admin Experience dan Admin Projects dalam menu Admin yang dapat dibuka dan ditutup oleh pengguna yang sudah masuk.

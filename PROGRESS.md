@@ -1,5 +1,11 @@
 # Progres PERSONAL_WEB
 
+## Menu Admin dan tujuan setelah login · 11 Desember 2026
+
+Kondisi sesi sebelumnya menyembunyikan seluruh submenu Admin. Menu sekarang tampil sebelum dan sesudah login, sedangkan Sign out tetap mengikuti sesi. Filter admin menyimpan tujuan GET beserta query di sesi. Login berhasil memakai tujuan itu sekali, dengan Admin Experience sebagai tujuan default. Pengiriman formulir yang tertolak tetap harus diulang dari halaman admin.
+
+Regresi HTTP dengan SQLite memverifikasi menu publik, Sign out pada sesi aktif, redirect Admin Projects ke login dan kembali ke Projects, akses langsung dengan sesi aktif, serta simulasi sesi kedaluwarsa dan pemulihan query Admin Experience. Lint PHP lulus.
+
 ## Submenu Admin di sidebar · 10 Desember 2026
 
 Sidebar memakai elemen `details` dan `summary` untuk menu Admin. Menu ditutup secara default pada halaman publik dan terbuka saat memuat halaman admin yang sesuai. Saat desktop diringkas, submenu disembunyikan melalui CSS sehingga keadaan terbuka atau tertutup dipertahankan saat hover berikutnya. Kondisi sesi yang sama dengan filter autentikasi menentukan visibilitas menu.

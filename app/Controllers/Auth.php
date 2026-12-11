@@ -35,13 +35,15 @@ class Auth extends BaseController
         }
 
         $session = session();
+        $destination = $session->get('adminReturnTo') ?? base_url('admin/experience');
+        $session->remove('adminReturnTo');
         $session->regenerate(true);
         $session->set([
             'username'   => $user->username,
             'isLoggedIn' => true,
         ]);
 
-        return redirect()->to(base_url('admin/experience'));
+        return redirect()->to($destination);
     }
 
     public function logout()
